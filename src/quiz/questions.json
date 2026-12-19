@@ -1,0 +1,212 @@
+{
+  "order": [
+    "knight",
+    "healer",
+    "mage",
+    "rogue",
+    "bard",
+    "ranger"
+  ],
+  "questions": [
+    {
+      "text": "團隊專案突然出包，你第一個反應？",
+      "options": [
+        {
+          "text": "先站出來：「這我來扛。」",
+          "main": "knight",
+          "sub": "healer"
+        },
+        {
+          "text": "先確認大家還好嗎，安撫情緒",
+          "main": "healer",
+          "sub": "bard"
+        },
+        {
+          "text": "冷靜列出問題，找根本原因",
+          "main": "mage",
+          "sub": "ranger"
+        },
+        {
+          "text": "直接動手修最關鍵的那個點",
+          "main": "rogue",
+          "sub": "knight"
+        }
+      ]
+    },
+    {
+      "text": "週末突然空出一整天？",
+      "options": [
+        {
+          "text": "去一個沒去過的地方走走",
+          "main": "ranger",
+          "sub": "rogue"
+        },
+        {
+          "text": "揪朋友去新開的店吃飯唱歌",
+          "main": "bard",
+          "sub": "ranger"
+        },
+        {
+          "text": "在家看書、研究有興趣的東西",
+          "main": "mage",
+          "sub": "ranger"
+        },
+        {
+          "text": "把拖很久的待辦一口氣清掉",
+          "main": "rogue",
+          "sub": "mage"
+        }
+      ]
+    },
+    {
+      "text": "朋友傳訊息說心情很差？",
+      "options": [
+        {
+          "text": "直接打電話過去聽他說",
+          "main": "healer",
+          "sub": "knight"
+        },
+        {
+          "text": "約出來吃好吃的、逗他笑",
+          "main": "bard",
+          "sub": "healer"
+        },
+        {
+          "text": "直接幫他列出具體的解決步驟",
+          "main": "rogue",
+          "sub": "mage"
+        },
+        {
+          "text": "「誰欺負你？我去處理。」",
+          "main": "knight",
+          "sub": "rogue"
+        }
+      ]
+    },
+    {
+      "text": "團體旅遊時，你通常是？",
+      "options": [
+        {
+          "text": "行程表製作人",
+          "main": "mage",
+          "sub": "knight"
+        },
+        {
+          "text": "負責拍照、炒熱氣氛",
+          "main": "bard",
+          "sub": "ranger"
+        },
+        {
+          "text": "自己脫隊去鑽小巷",
+          "main": "ranger",
+          "sub": "rogue"
+        },
+        {
+          "text": "大家的保母，暈車藥、OK 繃都帶了",
+          "main": "healer",
+          "sub": "knight"
+        }
+      ]
+    },
+    {
+      "text": "大報告明天就要交了？",
+      "options": [
+        {
+          "text": "前一晚爆發，效率驚人",
+          "main": "rogue",
+          "sub": "bard"
+        },
+        {
+          "text": "早就照進度做完了",
+          "main": "knight",
+          "sub": "mage"
+        },
+        {
+          "text": "找朋友一起做，邊聊邊趕",
+          "main": "bard",
+          "sub": "healer"
+        },
+        {
+          "text": "邊做邊試新工具，順便學東西",
+          "main": "ranger",
+          "sub": "mage"
+        }
+      ]
+    },
+    {
+      "text": "開會的時候，你最常是？",
+      "options": [
+        {
+          "text": "默默記下大家需要什麼，會後補位",
+          "main": "healer",
+          "sub": "mage"
+        },
+        {
+          "text": "講個笑話打破僵局，然後推進下一項",
+          "main": "bard",
+          "sub": "rogue"
+        },
+        {
+          "text": "「所以結論是？」",
+          "main": "rogue",
+          "sub": "knight"
+        },
+        {
+          "text": "丟出沒人想到的新點子",
+          "main": "ranger",
+          "sub": "bard"
+        }
+      ]
+    },
+    {
+      "text": "玩遊戲時，你最享受的時刻？",
+      "options": [
+        {
+          "text": "擋住 Boss，讓隊友活下來",
+          "main": "knight",
+          "sub": "healer"
+        },
+        {
+          "text": "一招秒掉殘血的敵人",
+          "main": "rogue",
+          "sub": "ranger"
+        },
+        {
+          "text": "放出全場大招清怪",
+          "main": "mage",
+          "sub": "rogue"
+        },
+        {
+          "text": "發現隱藏地圖或彩蛋",
+          "main": "ranger",
+          "sub": "mage"
+        }
+      ]
+    },
+    {
+      "text": "朋友最常對你說哪句話？",
+      "options": [
+        {
+          "text": "「有你在就很安心。」",
+          "main": "knight",
+          "sub": "healer"
+        },
+        {
+          "text": "「跟你聊天好療癒。」",
+          "main": "healer",
+          "sub": "bard"
+        },
+        {
+          "text": "「你怎麼什麼都懂？」",
+          "main": "mage",
+          "sub": "ranger"
+        },
+        {
+          "text": "「沒有你就不好玩了。」",
+          "main": "bard",
+          "sub": "ranger"
+        }
+      ]
+    }
+  ]
+}
