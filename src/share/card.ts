@@ -1,3 +1,4 @@
+import qrcode from 'qrcode-generator';
 import { AXIS_LABELS, CLASS_ORDER, type ClassKey } from '../quiz/config';
 import { CLASS_INFO } from '../quiz/copy';
 import type { ClassNumbers } from '../quiz/score';
@@ -176,15 +177,37 @@ function drawPartners(ctx: Ctx, key: ClassKey): void {
   });
 }
 
-function drawFooter(ctx: Ctx, host: string): void {
+function drawQr(ctx: Ctx, url: string): void {
+  const qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  const n = qr.getModuleCount();
+  const size = 140;
+  const pad = 10;
+  const x = 872;
+  const y = 1120;
+  const cell = size / n;
+  ctx.fillStyle = '#ffffff';
+  roundRect(ctx, x - pad, y - pad, size + pad * 2, size + pad * 2, 12);
+  ctx.fill();
+  ctx.fillStyle = '#14122b';
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+  }
+}
+
+function drawFooter(ctx: Ctx, host: string, siteUrl: string): void {
+  drawQr(ctx, siteUrl);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = GOLD;
-  ctx.font = `600 30px ${FONT}`;
-  ctx.fillText(host, 640, 1232);
+  ctx.font = `600 26px ${FONT}`;
+  ctx.fillText(host, 640, 1218);
   ctx.fillStyle = '#b9b2d6';
-  ctx.font = `400 26px ${FONT}`;
-  ctx.fillText('你的職業是什麼？來測測看', 640, 1268);
+  ctx.font = `400 24px ${FONT}`;
+  ctx.fillText('掃描來測你的職業', 640, 1256);
 }
 
 /** 中文用系統的繁中字型（iOS 苹方、Android Noto、Windows 正黑），只需等 Inter 載入。 */
@@ -206,6 +229,7 @@ export async function renderCard(
   scores: ClassNumbers,
   portraitUrl: string,
   host: string,
+  siteUrl: string,
 ): Promise<Blob> {
   const [img] = await Promise.all([loadImage(portraitUrl), loadFonts(host)]);
   const canvas = document.createElement('canvas');
@@ -220,7 +244,7 @@ export async function renderCard(
   drawTitle(ctx, key);
   drawRadar(ctx, key, scores, 290, 1122, 108);
   drawPartners(ctx, key);
-  drawFooter(ctx, host);
+  drawFooter(ctx, host, siteUrl);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('角色卡輸出失敗'))), 'image/png'),

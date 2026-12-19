@@ -70,7 +70,7 @@ export const result: Page = (root, nav, params) => {
     ),
   );
 
-  renderCard(classKey, scores, artUrl(classKey), location.host)
+  renderCard(classKey, scores, artUrl(classKey), location.host, location.origin + '/')
     .then((blob) => {
       const img = h('img', { alt: `${info.name}角色卡：${info.tagline}`, width: '1080', height: '1350' });
       img.src = URL.createObjectURL(blob);

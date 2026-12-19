@@ -19,8 +19,8 @@ OUT_WIDTH = 512
 SOLID_BG = 245  # 三個色版都 >= 此值，且連到邊緣 → 一定是背景
 GLOW_BG = 215  # 連到背景的淺色區：依白的程度決定透明度（柔光）
 # 被線條圍住的純白洞（例如弓與弓弦之間）不會連到邊緣，需要個別指定：職業 -> 最小面積(px)
-ENCLOSED_WHITE_MIN_AREA = {"ranger": 2000}
-ENCLOSED_WHITE_LEVEL = 254
+ENCLOSED_WHITE_MIN_AREA = {"ranger": 300}
+ENCLOSED_WHITE_LEVEL = 248
 CORNER_RATIO = 0.09  # 角落檢查範圍（邊長比例）
 WATERMARK_LEVEL = 247  # 角落出現比這更暗的像素，視為可能的浮水印
 
