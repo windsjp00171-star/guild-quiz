@@ -27,7 +27,7 @@ function rng(seed: number): () => number {
   return () => ((s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296);
 }
 
-function drawBackground(ctx: Ctx, key: ClassKey): void {
+export function drawBackground(ctx: Ctx, key: ClassKey): void {
   const { color, colorSoft } = CLASS_INFO[key];
   const bg = ctx.createLinearGradient(0, 0, 0, CARD_H);
   bg.addColorStop(0, colorSoft);
@@ -55,7 +55,7 @@ function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: numb
   ctx.roundRect(x, y, w, h, r);
 }
 
-function drawFrame(ctx: Ctx): void {
+export function drawFrame(ctx: Ctx, label = '職業卡'): void {
   ctx.strokeStyle = GOLD;
   ctx.lineWidth = 7;
   roundRect(ctx, 34, 34, CARD_W - 68, CARD_H - 68, 30);
@@ -77,7 +77,7 @@ function drawFrame(ctx: Ctx): void {
   ctx.textBaseline = 'middle';
   ctx.font = `700 30px ${FONT}`;
   ctx.fillStyle = GOLD;
-  ctx.fillText('冒險者公會　職業卡', CARD_W / 2, 112);
+  ctx.fillText(`冒險者公會　${label}`, CARD_W / 2, 112);
 }
 
 function archPath(ctx: Ctx, cx: number, top: number, bottom: number, half: number): void {
@@ -198,7 +198,7 @@ function drawQr(ctx: Ctx, url: string): void {
   }
 }
 
-function drawFooter(ctx: Ctx, host: string, siteUrl: string): void {
+export function drawFooter(ctx: Ctx, host: string, siteUrl: string): void {
   drawQr(ctx, siteUrl);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
@@ -211,11 +211,11 @@ function drawFooter(ctx: Ctx, host: string, siteUrl: string): void {
 }
 
 /** 中文用系統的繁中字型（iOS 苹方、Android Noto、Windows 正黑），只需等 Inter 載入。 */
-async function loadFonts(host: string): Promise<void> {
+export async function loadFonts(host: string): Promise<void> {
   await document.fonts.load('600 28px "Inter"', host);
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
+export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => resolve(img);
