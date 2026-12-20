@@ -178,3 +178,17 @@ a { color: inherit; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .class-chip:nth-child(n) { transform: none; }
 }
+
+/* ===== M3 自動戰鬥 ===== */
+.hud { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+.wave-tag { font-weight: 600; color: var(--gold); font-size: 1.1rem; }
+.speed { min-height: 40px; padding: 6px 16px; }
+.field { width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 720 / 1280; max-height: calc(100vh - 120px); }
+.field canvas { display: block; margin: 0 auto; }
+.overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0009; padding: 16px; }
+.panel { background: var(--bg-2); border: 1px solid var(--gold-deep); border-radius: 16px; padding: 24px; width: min(100%, 440px); display: grid; gap: 12px; text-align: center; }
+.upgrades { display: grid; gap: 10px; }
+.upgrade { display: grid; gap: 4px; text-align: left; padding: 14px 16px; border-radius: 12px; border: 1px solid #ffffff33; background: #ffffff0d; color: var(--ink); font: inherit; cursor: pointer; transition: border-color .15s, transform .15s var(--ease); }
+.upgrade:hover, .upgrade:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
+.upgrade strong { color: var(--gold); }
+.upgrade em { font-style: normal; color: var(--ink-dim); font-size: .85rem; }

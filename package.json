@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
     "@supabase/supabase-js": "^2.120.1",
+    "phaser": "^3.90.0",
     "qrcode-generator": "^2.0.4"
   }
 }

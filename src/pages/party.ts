@@ -73,7 +73,7 @@ function view(party: Party, me: string, nav: Navigate): HTMLElement {
     h('p', { class: 'lead' }, `${party.members.length} / ${PARTY_MAX} 人${full ? '・已滿' : '・還有空位'}`),
     h('ul', { class: 'slots', 'data-tour': 'party-members' }, ...slots),
     actions,
-    h('button', { class: 'btn btn-ghost', type: 'button', disabled: '', 'data-tour': 'start-battle' }, '出發冒險（即將開放）'),
+    h('a', { class: 'btn btn-gold', href: `/battle/${party.code}`, 'data-link': '', 'data-tour': 'start-battle' }, '出發冒險'),
     h('a', { class: 'link-btn', href: '/quiz', 'data-link': '' }, '自己再測一次／建立新小隊'),
   );
 }
@@ -84,7 +84,7 @@ export const party: Page = (root, nav) => {
     { target: 'party-members', text: '這是小隊成員，最多 4 人，空位會等朋友加入。' },
     { target: 'invite-link', text: '把這條邀請連結傳給朋友，朋友測完職業就會自動入隊。' },
     { target: 'join-party', text: '還不是成員的話，按這裡先去測驗，測完就能加入。' },
-    { target: 'start-battle', text: '自動戰鬥即將開放，到時候小隊任何人都能按下出發。' },
+    { target: 'start-battle', text: '按「出發冒險」進入自動戰鬥，空位會由傭兵補上。' },
   ]);
   const body = h('div', {}, h('main', { class: 'party' }, h('p', { class: 'hint' }, '載入小隊中…')));
   root.append(bar, body);

@@ -73,3 +73,24 @@ export async function joinParty(code: string, nickname: string, classKey: ClassK
   if (party.members.length >= PARTY_MAX) throw new PartyFullError();
   await addMember(party.id, nickname, classKey, scores);
 }
+
+/** 紀錄一場戰鬥。注意不能加 .select()：runs 沒有開放讀取。失敗不影響玩家，只回傳 false。 */
+export async function logRun(
+  partyCode: string | null,
+  classKeys: ClassKey[],
+  realMembers: number,
+  waveReached: number,
+  cleared: boolean,
+): Promise<boolean> {
+  try {
+    const sb = supabase();
+    let partyId: string | null = null;
+    if (partyCode) partyId = (await fetchParty(partyCode))?.id ?? null;
+    const { error } = await sb
+      .from('runs')
+      .insert({ party_id: partyId, class_keys: classKeys, real_members: realMembers, wave_reached: waveReached, cleared });
+    return !error;
+  } catch {
+    return false;
+  }
+}

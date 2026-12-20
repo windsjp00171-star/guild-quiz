@@ -1,6 +1,7 @@
 import '@fontsource/inter/latin-600.css';
 import './style.css';
 import type { Navigate, Page } from './lib/dom';
+import { battlePage } from './pages/battle';
 import { home } from './pages/home';
 import { party } from './pages/party';
 import { quiz } from './pages/quiz';
@@ -10,7 +11,7 @@ const routes: Record<string, Page> = { '/': home, '/quiz': quiz, '/result': resu
 const root = document.getElementById('app') as HTMLElement;
 
 const render = () => {
-  const page = location.pathname.startsWith('/p/') ? party : (routes[location.pathname] ?? home);
+  const page = location.pathname.startsWith('/battle/') ? battlePage : location.pathname.startsWith('/p/') ? party : (routes[location.pathname] ?? home);
   root.replaceChildren();
   window.scrollTo(0, 0);
   page(root, nav, new URLSearchParams(location.search));
