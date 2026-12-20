@@ -133,6 +133,29 @@ a { color: inherit; }
   .card-slot { margin: 0; }
 }
 
+/* ---------- 小隊 ---------- */
+.party-panel { margin: 22px 0 6px; padding: 18px; border-radius: 18px; background: #ffffff0d; border: 1px solid #ffffff26; }
+.party-panel h2 { margin: 0 0 4px; font-size: 20px; }
+.nick-row, .invite { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.nick {
+  flex: 1 1 180px; min-width: 0; font: 500 16px var(--font); color: var(--ink);
+  padding: 13px 14px; border-radius: 12px; background: #0e0c20; border: 1.5px solid #ffffff33;
+}
+.nick:focus { border-color: var(--gold); outline: none; }
+.party { max-width: 720px; margin: 0 auto; padding: 8px 20px 64px; display: grid; gap: 16px; justify-items: start; }
+.party h1 { font-size: clamp(34px, 8vw, 56px); line-height: 1.1; margin: 0; }
+.party .lead { margin: 0; }
+.slots { list-style: none; padding: 0; margin: 8px 0; width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.slot { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 190px; padding: 12px 8px; border-radius: 18px; }
+.slot.filled { border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, var(--soft)), var(--soft)); }
+.slot.filled img { width: 52%; filter: drop-shadow(0 8px 10px #0007); }
+.slot.filled strong { color: var(--c); font-size: 18px; margin-top: 4px; overflow-wrap: anywhere; }
+.slot.filled span { font-size: 13px; color: var(--ink-dim); }
+.slot.empty { border: 2px dashed #ffffff33; color: var(--ink-dim); }
+.invite { width: 100%; }
+
+@media (min-width: 640px) { .slots { grid-template-columns: repeat(4, 1fr); } }
+
 /* ---------- 教學導覽 ---------- */
 .tour-layer { position: fixed; inset: 0; z-index: 100; }
 .tour-spot {

@@ -63,6 +63,13 @@ create policy "anyone log run" on runs for insert to anon, authenticated with ch
 -- 不開放 update / delete；runs 不開放前端讀取，統計由富毅在後台查詢。
 -- 注意：前端寫入 runs 時不能加 .select()（沒有讀取權限會失敗）。
 
+-- ============ 補充：資料表權限（實測後發現必須加）============
+-- 新版 Supabase 專案不再自動把 public 資料表的權限給 anon；只有 RLS 政策不夠，會出現 42501 permission denied。
+-- 只給最小權限：parties、party_members 可讀與新增，runs 只能新增；沒有 update / delete。
+grant select, insert on parties, party_members to anon, authenticated;
+grant insert on runs to anon, authenticated;
+-- 回復：revoke all on parties, party_members, runs from anon, authenticated;
+
 -- ============ 回復方式 ============
--- drop table runs, party_members, parties cascade;
+-- drop table runs, party_members, parties cascade;  （權限會跟著資料表一起消失）
 -- drop function enforce_party_limit;

@@ -3,7 +3,7 @@
 用 8 題生活情境題測出你的 RPG 職業，得到一張 Q 版角色卡，分享給朋友。
 完整規格見 [docs/SPEC.md](docs/SPEC.md)。
 
-目前進度：**M1 測驗＋角色卡**（純前端）。小隊、自動戰鬥尚未開始。
+目前進度：**M1 測驗＋角色卡**、**M2 小隊**。自動戰鬥（M3）尚未開始。
 
 ## 本機執行
 
@@ -18,6 +18,12 @@ python scripts/quiz_balance.py   # 題目平衡驗證（CI 也會跑）
 ```
 
 手機測試：`npm run dev` 預設已對區網開放，手機連同一個 Wi‑Fi，開終端機顯示的 `Network` 網址。
+
+## 小隊功能（Supabase）
+
+1. 複製 `.env.example` 成 `.env.local`，填入 Supabase 的 Project URL 和 **anon / publishable key**（絕不能放 service_role）。
+2. 資料庫結構在 [docs/m2-schema.sql](docs/m2-schema.sql)，在 SQL Editor 執行（含最後的 grant 段落）。
+3. 沒設環境變數時，測驗與角色卡仍可使用，只有小隊功能會顯示連線失敗。
 
 ## 目錄
 

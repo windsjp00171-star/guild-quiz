@@ -2,6 +2,7 @@ import { h, type Page } from '../lib/dom';
 import { CLASS_INFO } from '../quiz/copy';
 import { decodeResult } from '../quiz/result-url';
 import { renderCard } from '../share/card';
+import { partyPanel } from './party-panel';
 import { FROM_QUIZ_KEY } from './quiz';
 import { artUrl, topBar } from './ui';
 
@@ -41,6 +42,7 @@ export const result: Page = (root, nav, params) => {
   const bar = topBar([
     { target: 'card', text: '這是你的專屬角色卡，六角圖是你在六種個性上的分數。' },
     { target: 'share-card', text: '按這裡分享給朋友。手機會跳出分享選單；電腦或不支援時會直接下載圖片。' },
+    ...(mine ? [{ target: 'create-party', text: '想和朋友一起冒險？取個暱稱就能建立小隊，再把連結傳給朋友。' }] : []),
     { target: 'retake', text: '想看看自己還有沒有別的面向，可以再測一次。' },
   ]);
 
@@ -65,6 +67,7 @@ export const result: Page = (root, nav, params) => {
         ),
         h('div', { class: 'actions' }, shareBtn, saveBtn),
         status,
+        ...(mine ? [partyPanel(nav, classKey, scores)] : []),
         h('a', { class: mine ? 'btn btn-ghost' : 'btn btn-gold', href: '/quiz', 'data-link': '', 'data-tour': 'retake' }, mine ? '再測一次' : '我也要測'),
       ),
     ),

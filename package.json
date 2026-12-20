@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.1",
     "qrcode-generator": "^2.0.4"
   }
 }
